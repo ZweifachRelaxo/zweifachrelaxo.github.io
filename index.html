@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>This app is dead.</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background-color: #c40000;
+      color: #000;
+      font-family: Arial, Helvetica, sans-serif;
+      text-align: center;
+      position: relative;
+      animation: crt-flicker 0.14s infinite;
+    }
+
+    /* Bewegte CRT-Scanlines */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.28) 0px,
+          rgba(0, 0, 0, 0.28) 2px,
+          rgba(255, 25, 25, 0.08) 2px,
+          rgba(255, 25, 25, 0.08) 4px
+        );
+      animation: scanline-move 6s linear infinite;
+    }
+
+    /* Röhren-Vignette + wandernder heller CRT-Balken */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background:
+        radial-gradient(circle, rgba(255, 0, 0, 0.08) 45%, rgba(40, 0, 0, 0.72) 100%),
+        linear-gradient(
+          to bottom,
+          transparent 0%,
+          rgba(255, 110, 110, 0.18) 48%,
+          rgba(255, 40, 40, 0.32) 50%,
+          rgba(255, 110, 110, 0.18) 52%,
+          transparent 100%
+        );
+      background-size: 100% 100%, 100% 280px;
+      background-repeat: no-repeat;
+      animation: crt-roll 3.8s linear infinite;
+    }
+
+    main {
+      position: relative;
+      z-index: 3;
+      padding: 24px;
+      max-width: 96vw;
+    }
+
+    .top-line {
+      margin: 0 0 20px;
+      font-size: clamp(18px, 3.2vw, 34px);
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 0 0 8px rgba(255, 60, 60, 0.65);
+    }
+
+    svg.tux {
+      display: block;
+      width: min(58vw, 290px);
+      height: auto;
+      margin: 0 auto 18px;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 7vw, 64px);
+      font-weight: 900;
+      text-shadow: 0 0 10px rgba(255, 60, 60, 0.65);
+    }
+
+    @keyframes crt-flicker {
+      0%   { background-color: #c80000; opacity: 0.99; }
+      18%  { background-color: #d90000; opacity: 1; }
+      35%  { background-color: #b80000; opacity: 0.96; }
+      52%  { background-color: #e00000; opacity: 1; }
+      74%  { background-color: #bf0000; opacity: 0.97; }
+      100% { background-color: #d40000; opacity: 0.99; }
+    }
+
+    @keyframes scanline-move {
+      from { background-position: 0 0; }
+      to   { background-position: 0 64px; }
+    }
+
+    @keyframes crt-roll {
+      0%   { background-position: 0 0, 0 -300px; }
+      100% { background-position: 0 0, 0 110vh; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="top-line">YOUR DATA IS ENCRYPTED AND STORED ON SERVERS!</p>
+
+    <!-- Sitzender Tux direkt als HTML/SVG-Objekt -->
+    <svg class="tux" viewBox="0 0 320 380" role="img" aria-label="Tux, der Linux-Pinguin" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="bodyGrad" cx="42%" cy="22%" r="72%">
+          <stop offset="0%" stop-color="#3a3a3a"/>
+          <stop offset="35%" stop-color="#141414"/>
+          <stop offset="100%" stop-color="#020202"/>
+        </radialGradient>
+        <radialGradient id="bellyGrad" cx="50%" cy="38%" r="60%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="72%" stop-color="#ececec"/>
+          <stop offset="100%" stop-color="#cfcfcf"/>
+        </radialGradient>
+        <linearGradient id="beakGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ffd53d"/>
+          <stop offset="55%" stop-color="#f5aa00"/>
+          <stop offset="100%" stop-color="#c97b00"/>
+        </linearGradient>
+        <linearGradient id="footGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ffd02b"/>
+          <stop offset="65%" stop-color="#f2a200"/>
+          <stop offset="100%" stop-color="#c97d00"/>
+        </linearGradient>
+        <radialGradient id="shineGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Körper & Kopf -->
+      <path d="M160 18
+               C116 18 98 52 100 100
+               C101 124 88 152 68 188
+               C46 226 42 268 62 304
+               C84 342 122 350 160 350
+               C198 350 236 342 258 304
+               C278 268 274 226 252 188
+               C232 152 219 124 220 100
+               C222 52 204 18 160 18 Z"
+            fill="url(#bodyGrad)"/>
+
+      <!-- Glanzlicht auf dem Kopf -->
+      <ellipse cx="182" cy="48" rx="22" ry="11" transform="rotate(24 182 48)" fill="url(#shineGrad)"/>
+
+      <!-- Weißer Bauch -->
+      <path d="M160 132
+               C126 132 108 176 92 224
+               C78 266 86 318 124 334
+               C138 340 182 340 196 334
+               C234 318 242 266 228 224
+               C212 176 194 132 160 132 Z"
+            fill="url(#bellyGrad)"/>
+
+      <!-- Dezente Bauchlinie / Schatten -->
+      <path d="M128 162 Q160 176 192 162" fill="none" stroke="#d5d5d5" stroke-width="4" stroke-linecap="round"/>
+      <path d="M138 220 Q132 252 136 278" fill="none" stroke="#e2e2e2" stroke-width="5" stroke-linecap="round"/>
+
+      <!-- Augen-Weiß -->
+      <ellipse cx="136" cy="88" rx="18" ry="26" fill="#fff"/>
+      <ellipse cx="176" cy="86" rx="19" ry="27" fill="#fff"/>
+
+      <!-- Pupillen -->
+      <ellipse cx="141" cy="95" rx="9" ry="12" fill="#0d0d0d"/>
+      <ellipse cx="173" cy="94" rx="10" ry="13" fill="#0d0d0d"/>
+
+      <!-- Augen-Glanzpunkte -->
+      <circle cx="144" cy="90" r="3" fill="#fff"/>
+      <circle cx="177" cy="89" r="3.2" fill="#fff"/>
+
+      <!-- Schnabel -->
+      <path d="M114 114
+               Q142 94 164 103
+               Q182 109 194 118
+               Q174 148 152 150
+               Q132 152 114 114 Z"
+            fill="url(#beakGrad)" stroke="#9e6200" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Schnabel-Mundlinie -->
+      <path d="M117 119 Q152 134 190 120" fill="none" stroke="#7d4a00" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Nasenlöcher -->
+      <ellipse cx="144" cy="109" rx="2.5" ry="1.4" transform="rotate(-15 144 109)" fill="#8a5200"/>
+      <ellipse cx="158" cy="109" rx="2.5" ry="1.4" transform="rotate(15 158 109)" fill="#8a5200"/>
+
+      <!-- Linker Fuß (vorne sitzend) -->
+      <path d="M74 268
+               C64 252 48 258 46 276
+               C44 282 22 284 18 298
+               C14 314 30 330 42 344
+               C54 358 76 364 102 356
+               C126 348 134 330 124 312
+               C112 290 90 274 74 268 Z"
+            fill="url(#footGrad)" stroke="#b37100" stroke-width="2" stroke-linejoin="round"/>
+
+      <!-- Rechter Fuß (vorne sitzend) -->
+      <path d="M214 270
+               C212 256 228 252 246 258
+               C264 264 278 278 294 294
+               C308 308 302 326 286 334
+               C272 342 260 358 242 362
+               C218 368 206 348 208 324
+               C210 302 216 284 214 270 Z"
+            fill="url(#footGrad)" stroke="#b37100" stroke-width="2" stroke-linejoin="round"/>
+
+      <!-- Linker Flügel (liegt auf dem Bauch/Fuß) -->
+      <path d="M88 188
+               C68 214 58 240 62 256
+               C84 262 106 284 128 302
+               C136 308 142 300 134 290
+               C118 268 96 254 90 238
+               C86 224 94 206 98 194 Z"
+            fill="url(#bodyGrad)"/>
+
+      <!-- Rechter Flügel (liegt auf dem Fuß) -->
+      <path d="M232 186
+               C252 212 268 246 266 266
+               C258 278 244 282 232 278
+               C224 274 222 258 232 248
+               C242 236 238 212 224 196 Z"
+            fill="url(#bodyGrad)"/>
+
+      <!-- Glanzlicht auf dem rechten Flügel -->
+      <ellipse cx="222" cy="176" rx="9" ry="18" transform="rotate(-24 222 176)" fill="url(#shineGrad)"/>
+    </svg>
+
+    <h1>This app is dead.</h1>
+  </main>
+</body>
+</html>
